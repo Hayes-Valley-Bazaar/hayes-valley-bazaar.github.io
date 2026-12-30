@@ -1,9 +1,6 @@
-// Paste your two Formspree form addresses between the quotes.
-// They look like https://formspree.io/f/abcdwxyz
-const FORM_ADDRESSES = {
-  updates: "",
-  sell: "",
-};
+// The web app address of the Google Sheet script that saves sign-ups.
+// It looks like https://script.google.com/macros/s/…/exec
+const SHEET_ADDRESS = "https://script.google.com/macros/s/AKfycbzIc_4VwLchm8-a0US8LCE5jN6l0xA11OwBFOOrc6WlpQXwMAczCrUdzyS9YqwZe5Yvkg/exec";
 
 const THANKS = {
   updates: "You’re on the list. See you March 20!",
@@ -12,25 +9,23 @@ const THANKS = {
 
 for (const form of document.querySelectorAll("form[data-form]")) {
   const kind = form.dataset.form;
-  const address = FORM_ADDRESSES[kind];
   const status = form.querySelector(".status");
   const button = form.querySelector("button");
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!address) {
+    if (!SHEET_ADDRESS) {
       status.textContent = "This form isn’t open yet, so nothing was sent. Follow us on Instagram or Partiful for now.";
       return;
     }
     button.disabled = true;
     status.textContent = "Sending…";
     try {
-      const response = await fetch(address, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error(response.status);
+      const answers = new URLSearchParams(new FormData(form));
+      answers.set("form", kind);
+      const response = await fetch(SHEET_ADDRESS, { method: "POST", body: answers });
+      const result = await response.json();
+      if (!result.ok) throw new Error("not saved");
       form.reset();
       form.classList.add("done");
       status.textContent = THANKS[kind];
