@@ -78,7 +78,6 @@ input, textarea {
 textarea { resize: vertical; }
 .inline { display: flex; gap: 10px; }
 .inline input { flex: 1; min-width: 0; }
-.trap { position: absolute; left: -9999px; width: 1px; height: 1px; min-height: 0; }
 .status:not(:empty) { margin-top: 16px; font-weight: 700; }
 .done > :not(.status) { display: none !important; }
 .done .status { margin: 0; font-size: 26px; letter-spacing: -0.02em; line-height: 1.25; }
@@ -111,7 +110,6 @@ input[type="radio"], input[type="checkbox"] { flex: none; width: 22px; height: 2
 .card h2 + .only { margin: -14px 0 28px; }
 .hint { margin-bottom: 20px; font-size: 16px; }
 .card .btn { width: 100%; margin-top: 6px; }
-.card .trap { margin: 0; }
 
 /* Footer */
 footer { background: var(--ink); color: var(--white); }
